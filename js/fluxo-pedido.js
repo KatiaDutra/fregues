@@ -455,64 +455,87 @@ async function mostrarSeloGanho(banco, clienteId) {
 
 // ---------- Fluxo completo ----------
 
+// Confere o horário. Fora do horário, só segue se a loja estiver em modo demonstração.
+async function lojaPodeReceberPedido() {
+  const status = statusDaLoja(loja.horario);
+  if (status.aberta) return true;
+
+  if (!loja.loja.demonstracao) {
+    await botResponde(`No momento estamos fechados. ${status.resumo.replace("Fechado, a", "A")}.`);
+    return false;
+  }
+  await botResponde("A loja está fechada agora, mas como esta é uma demonstração, você pode testar o pedido normalmente.");
+  return true;
+}
+
+// Etapas da montagem, na ordem da conversa
+async function montarPedido() {
+  await escolherBurger();
+  await adicionarMais();
+  await escolherEntrega();
+  // O pedido mínimo é conferido antes do endereço, para não pedir dados à toa
+  await conferirMinimo();
+  if (pedido.entrega.tipo === "entrega") await perguntarEndereco();
+  await escolherPagamento();
+  pedido.cliente = (await perguntarTexto("Para finalizar, qual é o seu nome?")).trim();
+  await identificarCliente();
+}
+
+// Resumo: o cliente pode adicionar, remover, cancelar ou enviar.
+// Repete até ele escolher "enviar" (ou lança PedidoCancelado).
+async function revisarResumo() {
+  while (true) {
+    await botResponde(criarResumo());
+    const escolha = await perguntar(null, [
+      { id: "enviar", rotulo: "Tudo certo, enviar" },
+      { id: "mais", rotulo: "Adicionar itens", secundaria: true },
+      { id: "remover", rotulo: "Remover item", secundaria: true },
+      { id: "cancelar", rotulo: "Cancelar pedido", secundaria: true },
+    ]);
+
+    if (escolha.id === "enviar") return;
+    if (escolha.id === "cancelar") throw new PedidoCancelado();
+    if (escolha.id === "mais") await adicionarMais();
+    if (escolha.id === "remover") await removerItem();
+
+    if (pedido.itens.filter((item) => item.tipo !== "premio").length === 0 && !pedido.usaPremio) {
+      await botResponde("Seu pedido ficou vazio. Vamos começar de novo?");
+      await escolherBurger();
+      await adicionarMais();
+    }
+    await conferirMinimo();
+    // O total pode ter mudado, então o troco é conferido de novo
+    if (pedido.troco && pedido.troco <= calcularTotal(pedido, loja)) await escolherPagamento();
+  }
+}
+
+// Grava o pedido no banco, mostra o botão do WhatsApp e explica o pagamento.
+// Devolve o registro do banco (ou null, se não foi possível gravar).
+async function enviarPedido() {
+  const registro = await registrarPedido();
+  const link = criarLink(loja, montarMensagem(pedido, loja, registro?.numero));
+  await botResponde(criarBotaoWhatsApp(link, registro?.numero));
+  await orientarPagamento();
+  return registro;
+}
+
+// Conduz a conversa do pedido do começo ao fim
 export async function fazerPedido(configuracaoDaLoja) {
   loja = configuracaoDaLoja;
   pedido = criarPedido();
   definirEtapa(1);
 
-  const status = statusDaLoja(loja.horario);
-  if (!status.aberta) {
-    if (!loja.loja.demonstracao) {
-      await botResponde(`No momento estamos fechados. ${status.resumo.replace("Fechado, a", "A")}.`);
-      definirEtapa(0);
-      return;
-    }
-    await botResponde("A loja está fechada agora, mas como esta é uma demonstração, você pode testar o pedido normalmente.");
+  if (!(await lojaPodeReceberPedido())) {
+    definirEtapa(0);
+    return;
   }
 
   let enviado = false;
 
   try {
-    await escolherBurger();
-    await adicionarMais();
-    await escolherEntrega();
-    // O pedido mínimo é conferido antes do endereço, para não pedir dados à toa
-    await conferirMinimo();
-    if (pedido.entrega.tipo === "entrega") await perguntarEndereco();
-    await escolherPagamento();
-    pedido.cliente = (await perguntarTexto("Para finalizar, qual é o seu nome?")).trim();
-    await identificarCliente();
-
-    // Resumo: o cliente pode adicionar, remover ou enviar
-    while (true) {
-      await botResponde(criarResumo());
-      const escolha = await perguntar(null, [
-        { id: "enviar", rotulo: "Tudo certo, enviar" },
-        { id: "mais", rotulo: "Adicionar itens", secundaria: true },
-        { id: "remover", rotulo: "Remover item", secundaria: true },
-        { id: "cancelar", rotulo: "Cancelar pedido", secundaria: true },
-      ]);
-
-      if (escolha.id === "enviar") break;
-      if (escolha.id === "cancelar") throw new PedidoCancelado();
-      if (escolha.id === "mais") await adicionarMais();
-      if (escolha.id === "remover") await removerItem();
-
-      if (pedido.itens.filter((item) => item.tipo !== "premio").length === 0 && !pedido.usaPremio) {
-        await botResponde("Seu pedido ficou vazio. Vamos começar de novo?");
-        await escolherBurger();
-        await adicionarMais();
-      }
-      await conferirMinimo();
-      // O total pode ter mudado, então o troco é conferido de novo
-      if (pedido.troco && pedido.troco <= calcularTotal(pedido, loja)) await escolherPagamento();
-    }
-
-    const registro = await registrarPedido();
-    const link = criarLink(loja, montarMensagem(pedido, loja, registro?.numero));
-    await botResponde(criarBotaoWhatsApp(link, registro?.numero));
-
-    await orientarPagamento();
+    await montarPedido();
+    await revisarResumo();
+    const registro = await enviarPedido();
 
     if (registro) {
       enviado = true;
