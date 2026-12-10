@@ -162,6 +162,40 @@ h2,
   color: var(--marrom-escuro);
 }
 
+.login__demonstracao {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linha);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login__cartao .login__demonstracao p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.botao-demonstracao {
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 16px;
+  border: 2px solid var(--laranja);
+  border-radius: 12px;
+  background: var(--branco);
+  color: var(--marrom-escuro);
+  cursor: pointer;
+}
+
+.botao-demonstracao:hover {
+  background: color-mix(in srgb, var(--laranja) 15%, var(--branco));
+}
+
+.botao-demonstracao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .login__cartao .login__erro {
   margin: 0;
   min-height: 1.4em;

@@ -7,6 +7,7 @@ import { app } from "./firebase.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { buscarPapeis } from "./banco.js";
 import { registrarApp } from "./app.js";
+import { EMAIL_DEMONSTRACAO, SENHA_DEMONSTRACAO } from "./demonstracao.js";
 
 // Os painéis também podem ser instalados, por exemplo num tablet na cozinha
 registrarApp();
@@ -36,20 +37,29 @@ export function protegerPainel(papel, aoEntrar, aoSair) {
   const botaoSair = document.querySelector("#botao-sair");
   const navegacao = document.querySelector("#navegacao-paineis");
 
-  document.querySelector("#formulario-login").addEventListener("submit", async (evento) => {
-    evento.preventDefault();
+  // Entra com e-mail e senha, desativando o botão usado enquanto espera a resposta
+  async function entrar(email, senha, botao) {
     const erro = document.querySelector("#erro-login");
-    const botao = evento.submitter;
     erro.textContent = "";
     botao.disabled = true;
 
     try {
-      await signInWithEmailAndPassword(auth, document.querySelector("#email").value, document.querySelector("#senha").value);
+      await signInWithEmailAndPassword(auth, email, senha);
     } catch (falha) {
       erro.textContent = MENSAGENS_DE_ERRO[falha.code] ?? "Não foi possível entrar. Tente de novo.";
     } finally {
       botao.disabled = false;
     }
+  }
+
+  document.querySelector("#formulario-login").addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    entrar(document.querySelector("#email").value, document.querySelector("#senha").value, evento.submitter);
+  });
+
+  // Botão "Entrar com a conta de demonstração" (veja demonstracao.js)
+  document.querySelector("#botao-demonstracao")?.addEventListener("click", (evento) => {
+    entrar(EMAIL_DEMONSTRACAO, SENHA_DEMONSTRACAO, evento.currentTarget);
   });
 
   botaoSair.addEventListener("click", () => signOut(auth));

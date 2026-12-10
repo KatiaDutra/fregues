@@ -16,6 +16,14 @@ Atendimento, pedidos e fidelidade para pequenos negócios de alimentação, com 
 
 > Trabalho final da residência Bolsa Futuro Digital.
 
+## Avalie em 3 minutos
+
+1. **Faça um pedido** no [Zé Burger](https://katiadutra.github.io/fregues/), a lanchonete de demonstração: converse com o Chefe Zé, monte o pedido e escolha pagar **na entrega** (assim ele vai direto para a cozinha).
+2. **Abra o [painel da cozinha](https://katiadutra.github.io/fregues/cozinha.html)** e clique em **Entrar com a conta de demonstração**. O pedido aparece em tempo real; avance o preparo até "pronto".
+3. Pelo topo, vá para **Pagamentos**: confirme o pagamento (o selo do cartão fidelidade é registrado junto), marque a entrega e veja o caixa do dia.
+
+A conta de demonstração (`demonstracao@fregues.app` / `fregues-demo`) tem os papéis de administrador e cozinha da loja fictícia. As [regras do Firestore](firestore.rules) valem para ela como para a equipe real: por exemplo, a cozinha não consegue mexer em pagamentos, e um pagamento confirmado não pode ser desfeito.
+
 ---
 
 ## O problema
@@ -115,6 +123,8 @@ O Freguês tem três perfis, cada um com uma tela e permissões próprias:
 | Cliente | `index.html` | Conversa com o bot, monta e envia o pedido, acompanha o status e consulta o cartão fidelidade. Não precisa de login. |
 | Cozinha | `cozinha.html` | Vê os pedidos liberados e avança o preparo até "pronto". Sabe se o pedido já está pago ou se precisa cobrar na entrega, mas não mexe em pagamentos, entregas nem selos. |
 | Administrador | `admin.html` | Confere e confirma os pagamentos, marca a entrega (motoboy ou balcão), marca pedidos não pagos, cancela pedidos sem pagamento, acompanha o caixa do dia e lê as avaliações. |
+
+Para conhecer os painéis sem pedir um login, as telas da cozinha e dos pagamentos têm o botão **Entrar com a conta de demonstração** (veja [Avalie em 3 minutos](#avalie-em-3-minutos)).
 
 Separar quem produz de quem confere o dinheiro é um princípio básico de controle: impede que um pedido não pago gere selo de fidelidade. Uma mesma pessoa pode ter os dois papéis, o que é comum em negócios pequenos, e nesse caso navega entre as duas telas pelo topo.
 
@@ -249,6 +259,7 @@ fregues/
 │   ├── firebase.js       Conexão com o Firebase
 │   ├── banco.js          Pedidos, pagamentos, vendas, equipe, selos e avaliações no Firestore
 │   ├── acesso.js         Login da equipe e conferência dos papéis
+│   ├── demonstracao.js   Conta de demonstração da equipe (cozinha e pagamentos)
 │   ├── cozinha.js        Lógica do painel da cozinha
 │   ├── admin.js          Lógica do painel do administrador
 │   ├── fidelidade.js     Telefone protegido, selos e desenho do cartão
