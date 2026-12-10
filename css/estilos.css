@@ -9,6 +9,7 @@
   --cor-destaque: #FAC322;
   --cor-texto: #231F1C;
   --cor-alerta: #D7322A;
+  --cor-branco: #FFFFFF; /* balões do bot, adicionais e campo de mensagem */
   --fonte-titulos: system-ui, sans-serif;
   --fonte-texto: system-ui, sans-serif;
 
@@ -196,7 +197,7 @@ body {
 }
 
 .mensagem--bot .mensagem__balao {
-  background: #FFFFFF;
+  background: var(--cor-branco);
   border: 1px solid var(--cor-linha);
   border-bottom-left-radius: 6px;
 }
@@ -312,12 +313,12 @@ body {
 
 /* Adicionais: desmarcados ficam claros, marcados ficam na cor de destaque */
 .opcao--marcavel {
-  background: #FFFFFF;
+  background: var(--cor-branco);
   border-color: var(--cor-linha);
 }
 
 .opcao--marcavel:hover {
-  background: color-mix(in srgb, var(--cor-destaque) 25%, #FFFFFF);
+  background: color-mix(in srgb, var(--cor-destaque) 25%, var(--cor-branco));
 }
 
 .opcao--marcavel[aria-pressed="true"] {
@@ -488,7 +489,7 @@ body {
   padding: 11px 16px;
   border-radius: 999px;
   border: 1px solid var(--cor-linha);
-  background: #FFFFFF;
+  background: var(--cor-branco);
   color: var(--cor-texto);
 }
 

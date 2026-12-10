@@ -240,6 +240,8 @@ fregues/
 ├── cozinha.webmanifest   App da cozinha
 ├── admin.webmanifest     App do administrador
 ├── firestore.rules       Regras de segurança do banco
+├── TESTES.md             Roteiro de testes manuais
+├── .editorconfig         Padrão de formatação dos arquivos
 ├── css/
 │   ├── estilos.css       Chat, com o tema da loja
 │   ├── cozinha.css       Base dos painéis, com a identidade do Freguês
@@ -274,13 +276,18 @@ fregues/
 ├── assets/lojas/         Imagens de cada loja (avatar, ícones do app)
 └── docs/
     ├── contrato-de-dados.md  Formato das vendas para outros sistemas
-    ├── capturas/             Capturas de tela deste README
-    └── validacao/            Registro dos testes com usuários
+    └── capturas/             Capturas de tela deste README
 ```
 
-## Validação com usuários
+## Testes
 
-O sistema será testado com donos de pequenos negócios de alimentação e com clientes finais. Os registros, sempre anônimos, ficarão em `docs/validacao/`.
+O roteiro com 14 cenários de teste manual (cliente, cozinha, administrador e aplicativo), com o passo a passo e o resultado esperado de cada um, está em [TESTES.md](TESTES.md).
+
+## Próximos passos
+
+- **Validar com usuários reais:** testar o sistema com donos de pequenos negócios de alimentação e com clientes finais, registrando as observações de forma anônima.
+- **IA opcional:** entender pedidos em texto livre, responder dúvidas e resumir as avaliações (a camada já está prevista em `js/ia.js`).
+- **Gestão do negócio:** vendas do Freguês como receitas e baixa de estoque no [Centraliza](https://github.com/KatiaDutra/centraliza).
 
 ## Identidade visual
 
