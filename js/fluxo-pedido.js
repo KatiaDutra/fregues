@@ -8,6 +8,7 @@ import { statusDaLoja } from "./horario.js";
 import {
   criarPedido, formatarPreco, precoDoCombo, precoDoItem, agruparItens, resumoCurto,
   calcularSubtotal, calcularTaxa, calcularTotal, faltaParaMinimo, opcoesDePagamento, descreverPagamento, podeAvaliar,
+  enderecoCompleto,
 } from "./pedido.js";
 import { montarMensagem, criarLink } from "./whatsapp.js";
 import { normalizarTelefone, gerarIdDoCliente, temPremio, criarCartaoFidelidade } from "./fidelidade.js";
@@ -120,8 +121,8 @@ async function escolherEntrega() {
 
 async function perguntarEndereco() {
   let endereco = await perguntarTexto("Qual é o endereço? Rua, número e complemento, se tiver.");
-  while (endereco.trim().length < 5) {
-    endereco = await perguntarTexto("Preciso do endereço completo, com rua e número.");
+  while (!enderecoCompleto(endereco)) {
+    endereco = await perguntarTexto("Preciso do endereço completo, com rua e número. Se a casa não tiver número, escreva \"s/n\".");
   }
   pedido.entrega.endereco = endereco.trim();
 }

@@ -61,6 +61,15 @@ export function faltaParaMinimo(pedido, loja) {
   return Math.max(0, loja.entrega.pedidoMinimo - calcularSubtotal(pedido, loja));
 }
 
+// Endereço de entrega completo: rua e número, ou "s/n" quando a casa não tem número.
+// "Rua das Flores" volta false; "Rua das Flores, 10" e "Rua das Flores s/n" voltam true.
+export function enderecoCompleto(texto) {
+  const endereco = texto.trim();
+  const temRua = /[a-zà-ú]{3,}/i.test(endereco);
+  const temNumero = /\d/.test(endereco) || /\bs\/?n\b|sem n[uú]mero/i.test(endereco);
+  return temRua && temNumero;
+}
+
 // Texto de um item: título e detalhes (ponto, adicionais, combo)
 export function descreverItem(item, loja) {
   const detalhes = [];

@@ -9,11 +9,11 @@ Marque cada teste com `[x]` depois de executá-lo e confirmar o resultado espera
 
 ## Cliente (chat do Zé Burger)
 
-- [ ] **Teste 1 – Dúvidas pelo menu**
+- [X] **Teste 1 – Dúvidas pelo menu**
   - **Como testar:** abra o [Zé Burger](https://katiadutra.github.io/fregues/) e clique em "Horário", "Entrega" e "Pagamento".
   - **Resultado esperado:** o Chefe Zé responde cada dúvida com as informações da configuração da loja e volta ao menu.
 
-- [ ] **Teste 2 – Pedido com retirada e Pix**
+- [X] **Teste 2 – Pedido com retirada e Pix**
   - **Como testar:** "Fazer pedido", escolha um burger, aceite o combo, escolha "Retirar no balcão" e pague com Pix no pedido.
   - **Resultado esperado:** o resumo mostra itens, total e pagamento; ao enviar, aparecem o número do pedido, o botão do WhatsApp e a chave Pix com o botão de copiar.
 
