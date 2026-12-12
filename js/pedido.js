@@ -1,7 +1,6 @@
 // pedido.js
 // Regras do pedido: itens, adicionais, combo, taxa de entrega e total.
 // Todos os preços são calculados aqui, a partir da configuração da loja.
-// A IA nunca define preços.
 
 export function formatarPreco(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

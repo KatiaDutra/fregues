@@ -62,15 +62,6 @@ Tudo funciona com ferramentas gratuitas e sem a API paga do WhatsApp.
 |---|---|
 | ![Painel da cozinha com as colunas Recebidos, Em preparo e Prontos](docs/capturas/painel-cozinha.png) | ![Nota média, distribuição das estrelas, comentários dos clientes e seção Exportar vendas](docs/capturas/painel-avaliacoes.png) |
 
-## Uso de IA
-
-No Freguês, **a IA entende e o sistema decide**.
-
-- A IA interpreta pedidos escritos em texto livre e responde dúvidas sobre o cardápio.
-- Preços, totais, selos e regras da loja são sempre calculados pelo código, a partir do arquivo de configuração.
-- A chave da IA fica em uma função intermediária, nunca no navegador ou no GitHub.
-- Se a IA estiver indisponível, o atendimento continua normalmente pelos botões.
-
 ## Adaptável a qualquer pequeno negócio
 
 O cardápio, os preços, os horários, as dúvidas frequentes e as regras da loja ficam em um único arquivo de configuração (`config/ze-burger.json`). Trocando esse arquivo, o Freguês passa a atender outro negócio, sem alterar o código.
@@ -154,7 +145,6 @@ A confirmação do pagamento é manual de propósito: com custo zero, não há i
 - [x] Montagem do pedido com adicionais, combos e preço em tempo real
 - [x] Entrega ou retirada, com taxa por bairro e pedido mínimo
 - [x] Envio do pedido resumido para o WhatsApp da loja
-- [ ] Pedido em texto livre e dúvidas respondidas com IA
 - [x] Painel da cozinha com status do pedido em tempo real
 
 ### Versão 2: fidelidade
@@ -175,7 +165,6 @@ A confirmação do pagamento é manual de propósito: com custo zero, não há i
 - [x] Avaliação do pedido de 1 a 5, com comentário opcional, alguns minutos depois da entrega
 - [x] Mensagem de agradecimento pronta para o dono copiar, com link para avaliar depois
 - [x] Avaliações no painel do administrador: nota média, distribuição e comentários, com destaque para as notas baixas
-- [ ] Resumo das avaliações com IA (bônus)
 
 ### Versão 5: aplicativo e vendas
 - [x] Chat instalável no celular (PWA), com o nome e o ícone da loja
@@ -215,7 +204,6 @@ Se o Firebase estiver indisponível, o chat continua funcionando e o pedido segu
 
 - HTML, CSS e JavaScript (sem frameworks)
 - Firebase, no plano gratuito (Firestore e Authentication), compartilhado com o Centraliza
-- Cloudflare Workers, no plano gratuito, para a função intermediária da IA
 - Links `wa.me` do WhatsApp
 - GitHub Pages
 
@@ -269,12 +257,10 @@ fregues/
 │   ├── admin.js          Lógica do painel do administrador
 │   ├── fidelidade.js     Telefone protegido, selos e desenho do cartão
 │   ├── avaliacao.js      Avaliação do pedido no chat e pelo link
-│   ├── exportacao.js     Arquivos CSV e JSON das vendas
-│   └── ia.js             Camada opcional de IA
+│   └── exportacao.js     Arquivos CSV e JSON das vendas
 ├── config/
 │   ├── ze-burger.json    Cardápio e regras da loja de demonstração
 │   └── ze-burger.webmanifest  App da loja de demonstração
-├── worker/               Função intermediária da IA
 ├── assets/img/           Logo, ícones e favicon do Freguês
 ├── assets/lojas/         Imagens de cada loja (avatar, ícones do app)
 ├── testes/               Testes automatizados das regras (node:test)
@@ -299,7 +285,7 @@ npm test
 ## Próximos passos
 
 - **Validar com usuários reais:** testar o sistema com donos de pequenos negócios de alimentação e com clientes finais, registrando as observações de forma anônima.
-- **IA opcional:** entender pedidos em texto livre, responder dúvidas e resumir as avaliações (a camada já está prevista em `js/ia.js`).
+- **IA opcional:** entender pedidos em texto livre, responder dúvidas e resumir as avaliações, com os preços sempre calculados pelo código e a chave da IA guardada fora do navegador.
 - **Gestão do negócio:** vendas do Freguês como receitas e baixa de estoque no [Centraliza](https://github.com/KatiaDutra/centraliza).
 
 ## Identidade visual
