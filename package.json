@@ -1,0 +1,9 @@
+{
+  "name": "fregues",
+  "private": true,
+  "description": "Atendimento, pedidos e fidelidade para pequenos negócios de alimentação",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

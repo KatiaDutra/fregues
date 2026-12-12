@@ -6,6 +6,8 @@
 
 **Do primeiro pedido ao freguês de sempre.**
 
+[![Testes](https://github.com/KatiaDutra/fregues/actions/workflows/testes.yml/badge.svg)](https://github.com/KatiaDutra/fregues/actions/workflows/testes.yml)
+
 Atendimento, pedidos e fidelidade para pequenos negócios de alimentação, com custo zero.
 
 <p>
@@ -241,6 +243,7 @@ fregues/
 ├── admin.webmanifest     App do administrador
 ├── firestore.rules       Regras de segurança do banco
 ├── TESTES.md             Roteiro de testes manuais
+├── package.json          Comando dos testes automatizados (npm test)
 ├── .editorconfig         Padrão de formatação dos arquivos
 ├── css/
 │   ├── estilos.css       Chat, com o tema da loja
@@ -274,6 +277,8 @@ fregues/
 ├── worker/               Função intermediária da IA
 ├── assets/img/           Logo, ícones e favicon do Freguês
 ├── assets/lojas/         Imagens de cada loja (avatar, ícones do app)
+├── testes/               Testes automatizados das regras (node:test)
+├── .github/workflows/    Testes no GitHub Actions a cada envio
 └── docs/
     ├── contrato-de-dados.md  Formato das vendas para outros sistemas
     └── capturas/             Capturas de tela deste README
@@ -281,7 +286,15 @@ fregues/
 
 ## Testes
 
-O roteiro com 14 cenários de teste manual (cliente, cozinha, administrador e aplicativo), com o passo a passo e o resultado esperado de cada um, está em [TESTES.md](TESTES.md).
+**Automatizados.** As regras que não dependem da tela nem do banco têm testes com o executor de testes do próprio Node.js (`node:test`), sem bibliotecas: cálculo do pedido, combo, taxa de entrega e pedido mínimo, telefone e identificação protegida do cartão fidelidade, validade dos selos, horário de funcionamento, exportação em CSV e mensagem do WhatsApp. Os testes usam o cardápio real da loja de demonstração e rodam sozinhos no GitHub Actions a cada envio.
+
+Para rodar no computador (precisa do [Node.js](https://nodejs.org/) 22 ou mais novo):
+
+```bash
+npm test
+```
+
+**Manuais.** O roteiro com 14 cenários (cliente, cozinha, administrador e aplicativo), com o passo a passo e o resultado esperado de cada um, está em [TESTES.md](TESTES.md).
 
 ## Próximos passos
 
